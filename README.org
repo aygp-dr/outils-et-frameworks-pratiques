@@ -1,0 +1,221 @@
+#+TITLE: Tech Lead en 2026 : Outils et Frameworks Pratiques
+#+AUTHOR: Jason Walsh
+#+DATE: 2026
+#+OPTIONS: toc:3 num:t
+#+PROPERTY: header-args :mkdirp t
+
+[[https://github.com/aygp-dr/outils-et-frameworks-pratiques/actions][https://github.com/aygp-dr/outils-et-frameworks-pratiques/workflows/CI/badge.svg]]
+[[https://opensource.org/licenses/MIT][https://img.shields.io/badge/License-MIT-yellow.svg]]
+[[https://www.python.org/downloads/][https://img.shields.io/badge/python-3.10+-blue.svg]]
+[[https://github.com/aygp-dr/outils-et-frameworks-pratiques][https://img.shields.io/badge/lang-fr-blue.svg]]
+
+* 📋 Vue d'ensemble
+
+Ce projet présente des *outils concrets* et des *frameworks actionnables* pour les Tech Leads modernes, basés sur l'expérience terrain et les meilleures pratiques de l'industrie.
+
+#+begin_quote
+"Un bon Tech Lead n'est pas celui qui a toutes les réponses, mais celui qui pose les bonnes questions et protège son équipe."
+#+end_quote
+
+** 🎯 Objectifs
+
+- Partager des frameworks de décision actionnables
+- Démontrer l'équilibre entre leadership et technique
+- Fournir des outils pour protéger l'équipe et gérer la dette technique
+- Proposer des templates prêts à l'emploi
+
+* 🏗️ Structure du Projet
+
+#+begin_example
+.
+├── presentation/
+│   ├── slides/          # Contenu de la présentation
+│   ├── diagrams/        # Diagrammes Mermaid
+│   └── examples/        # Exemples de code
+├── frameworks/
+│   ├── decision/        # Framework Triangle de Décision
+│   ├── feedback/        # Framework Feedback OISC
+│   └── architecture/    # Templates ADR
+├── case-studies/        # Études de cas réels
+├── tools/
+│   ├── metrics/         # Dashboard santé technique
+│   ├── templates/       # Templates réutilisables
+│   └── checklists/      # Checklists pratiques
+└── docs/                # Documentation additionnelle
+#+end_example
+
+* 🔧 Frameworks Inclus
+
+** 1. Triangle de Décision du Tech Lead
+
+Un framework pour évaluer objectivement les décisions techniques selon trois axes :
+
+| Axe       | Critères                                    |
+|-----------+---------------------------------------------|
+| Technique | Dette technique, Maintenabilité, Performance |
+| Équipe    | Charge cognitive, Motivation, Compétences    |
+| Business  | Time to Market, Coût, Valeur Client          |
+
+#+begin_src bash
+python frameworks/decision/decision-framework.py
+#+end_src
+
+** 2. Feedback Constructif (OISC)
+
+Méthode structurée pour donner du feedback qui fait grandir :
+
+- *O* - Observation : Fait spécifique, sans jugement
+- *I* - Impact : Conséquence mesurable
+- *S* - Suggestion : Action concrète proposée
+- *C* - Support : Ressources disponibles
+
+#+begin_src bash
+python frameworks/feedback/feedback-generator.py
+#+end_src
+
+** 3. Architecture Decision Records (ADR)
+
+Templates standardisés pour documenter les décisions architecturales :
+
+#+begin_src bash
+python frameworks/architecture/adr-template.py
+#+end_src
+
+* 📊 Outils Pratiques
+
+** Dashboard de Santé Technique
+
+Agrège les métriques importantes en un seul endroit :
+
+- 🟢 Code Health (dette, tests, complexité)
+- 🟡 Team Health (turnover, satisfaction, formation)
+- 🔴 Delivery Health (lead time, déploiements, MTTR)
+
+#+begin_src bash
+python tools/metrics/tech-health-dashboard.py
+#+end_src
+
+** Checklist de Protection d'Équipe
+
+Voir =tools/checklists/team-protection.org= pour une checklist complète de protection d'équipe.
+
+* 🚀 Installation
+
+#+begin_src bash
+# Cloner le repository
+git clone https://github.com/aygp-dr/outils-et-frameworks-pratiques.git
+cd outils-et-frameworks-pratiques
+
+# Créer un environnement virtuel (optionnel)
+python -m venv venv
+source venv/bin/activate
+
+# Les frameworks n'ont pas de dépendances externes
+# Ils utilisent uniquement la bibliothèque standard Python
+#+end_src
+
+* 📖 Utilisation
+
+** Évaluer une décision technique
+
+#+begin_src python
+from frameworks.decision.decision_framework import TechLeadDecisionFramework, DecisionScore
+
+framework = TechLeadDecisionFramework()
+
+# Créer des scores pour chaque critère
+scores = [
+    DecisionScore(
+        framework.criteria[0],  # Dette Technique
+        score=2,
+        justification="Réduira significativement la dette"
+    ),
+    # ... autres critères
+]
+
+result = framework.evaluate_decision(scores)
+print(f"Recommandation: {result['recommendation']}")
+#+end_src
+
+** Générer du feedback structuré
+
+#+begin_src python
+from frameworks.feedback.feedback_generator import FeedbackTemplate
+
+feedback = FeedbackTemplate(
+    observation="Le module contient des fonctions > 100 lignes",
+    impact="Difficulté de maintenance et de test",
+    suggestion="Extraire les validations dans des fonctions séparées",
+    support="Session de pair programming disponible"
+)
+
+print(feedback.generate())
+#+end_src
+
+** Créer un ADR
+
+#+begin_src python
+from frameworks.architecture.adr_template import ADR, Alternative, ADRStatus
+
+adr = ADR(
+    number=1,
+    title="Choix de la base de données",
+    context="Besoin de stocker des données relationnelles...",
+    alternatives=[
+        Alternative("PostgreSQL", ["Mature", "SQL standard"], ["Setup complexe"]),
+        Alternative("SQLite", ["Simple", "Embedded"], ["Pas de scaling"])
+    ],
+    decision="Nous choisissons PostgreSQL pour...",
+    consequences=["✅ Scalabilité", "⚠️ Besoin DBA"],
+    status=ADRStatus.ACCEPTED
+)
+
+print(adr.generate_markdown())
+#+end_src
+
+* 🎓 Présentation
+
+La présentation complète est disponible dans =presentation/slides/outline.org=.
+
+** Structure de la présentation
+
+1. *Introduction* (5 min) - Le rôle du Tech Lead
+2. *Framework 1* (10 min) - Triangle de Décision
+3. *Framework 2* (10 min) - Feedback OISC
+4. *Framework 3* (8 min) - Architecture Decision Records
+5. *Protection d'Équipe* (7 min) - Stratégies de bouclier
+6. *Métriques de Santé* (5 min) - Dashboard unifié
+7. *Conclusion* (10 min) - Récapitulatif et Q&A
+
+* 📚 Ressources Additionnelles
+
+- [[https://www.thoughtworks.com/radar][ThoughtWorks Technology Radar]]
+- [[https://adr.github.io/][Architecture Decision Records]]
+- [[https://dora.dev/][DORA Metrics]]
+- [[https://martinfowler.com/articles/developer-effectiveness.html][Developer Effectiveness]]
+
+* 🤝 Contribution
+
+Les contributions sont les bienvenues ! N'hésitez pas à :
+
+1. Fork le projet
+2. Créer une branche pour votre feature (=git checkout -b feature/amazing-feature=)
+3. Commit vos changements (=git commit -m 'feat: add amazing feature'=)
+4. Push sur la branche (=git push origin feature/amazing-feature=)
+5. Ouvrir une Pull Request
+
+* 📄 Licence
+
+Ce projet est sous licence MIT. Voir le fichier [[file:LICENSE][LICENSE]] pour plus de détails.
+
+* 👤 Auteur
+
+*Jason Walsh*
+
+- GitHub: [[https://github.com/jwalsh][@jwalsh]]
+
+---
+
+#+begin_center
+/Fait avec ❤️ pour la communauté Tech Lead/
+#+end_center

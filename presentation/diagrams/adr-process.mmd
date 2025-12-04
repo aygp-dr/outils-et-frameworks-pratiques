@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant TL as Tech Lead
+    participant Team as Équipe
+    participant ADR as ADR Doc
+    participant Impl as Implémentation
+
+    TL->>Team: Propose architecture
+    Team->>TL: Questions & alternatives
+    TL->>ADR: Documente décision
+
+    Note over ADR: Contexte<br/>Options<br/>Décision<br/>Conséquences
+
+    ADR->>Team: Review collective
+    Team->>ADR: Commentaires
+    TL->>ADR: Finalise
+    ADR->>Impl: Guide implémentation
+
+    Impl-->>ADR: Retour d'expérience
+
+    alt Besoin de changement
+        TL->>ADR: Nouveau ADR supersede
+    end

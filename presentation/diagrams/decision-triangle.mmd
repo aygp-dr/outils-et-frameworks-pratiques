@@ -1,0 +1,34 @@
+graph TD
+    A[Décision Tech Lead] --> B[Impact Technique]
+    A --> C[Impact Équipe]
+    A --> D[Impact Business]
+
+    B --> E{Dette Technique}
+    B --> F{Maintenabilité}
+    B --> G{Performance}
+
+    C --> H{Charge Cognitive}
+    C --> I{Motivation}
+    C --> J{Compétences}
+
+    D --> K{Time to Market}
+    D --> L{Coût}
+    D --> M{Valeur Client}
+
+    E -.-> N[Score: -2 à +2]
+    F -.-> N
+    G -.-> N
+    H -.-> N
+    I -.-> N
+    J -.-> N
+    K -.-> N
+    L -.-> N
+    M -.-> N
+
+    N --> O{Total > 0?}
+    O -->|Oui| P[Approuver]
+    O -->|Non| Q[Rejeter/Reporter]
+
+    style A fill:#ff6b6b
+    style P fill:#51cf66
+    style Q fill:#ffd43b

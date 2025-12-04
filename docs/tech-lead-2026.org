@@ -1,0 +1,307 @@
+#+TITLE: Tech Lead en 2026 : Outils et Frameworks Pratiques
+#+AUTHOR: Jason Walsh
+#+DATE: 2026
+#+PROPERTY: header-args :mkdirp t
+
+* Vue d'ensemble du projet
+
+Ce projet présente des outils concrets et des frameworks pour les Tech Leads modernes,
+basés sur l'expérience terrain et les meilleures pratiques de l'industrie.
+
+** Objectifs de la présentation
+- Partager des frameworks de décision actionnables
+- Démontrer l'équilibre entre leadership et technique
+- Fournir des outils pour protéger l'équipe et gérer la dette technique
+
+* Structure du repository
+
+#+begin_src bash :tangle ../scripts/init-repo.sh
+#!/bin/bash
+# Initialisation de la structure du projet
+
+mkdir -p presentation/{slides,diagrams,examples}
+mkdir -p frameworks/{decision,feedback,architecture}
+mkdir -p case-studies/{debt-management,team-protection,unpopular-decisions}
+mkdir -p tools/{metrics,templates,checklists}
+mkdir -p docs/{references,notes}
+
+echo "Structure créée avec succès"
+#+end_src
+
+* Framework 1 : Le Triangle de Décision du Tech Lead
+
+#+begin_src mermaid :file ../presentation/diagrams/decision-triangle.mmd :tangle ../presentation/diagrams/decision-triangle.mmd
+graph TD
+    A[Décision Tech Lead] --> B[Impact Technique]
+    A --> C[Impact Équipe]
+    A --> D[Impact Business]
+
+    B --> E{Dette Technique}
+    B --> F{Maintenabilité}
+    B --> G{Performance}
+
+    C --> H{Charge Cognitive}
+    C --> I{Motivation}
+    C --> J{Compétences}
+
+    D --> K{Time to Market}
+    D --> L{Coût}
+    D --> M{Valeur Client}
+
+    E -.-> N[Score: -2 à +2]
+    F -.-> N
+    G -.-> N
+    H -.-> N
+    I -.-> N
+    J -.-> N
+    K -.-> N
+    L -.-> N
+    M -.-> N
+
+    N --> O{Total > 0?}
+    O -->|Oui| P[Approuver]
+    O -->|Non| Q[Rejeter/Reporter]
+
+    style A fill:#ff6b6b
+    style P fill:#51cf66
+    style Q fill:#ffd43b
+#+end_src
+
+#+begin_src python :tangle ../frameworks/decision/decision-framework.py
+"""
+Framework de décision pour Tech Leads
+Évalue les décisions selon trois axes : Technique, Équipe, Business
+"""
+
+from dataclasses import dataclass
+from typing import Dict, List
+from enum import Enum
+
+class ImpactCategory(Enum):
+    TECHNICAL = "technical"
+    TEAM = "team"
+    BUSINESS = "business"
+
+@dataclass
+class DecisionCriteria:
+    name: str
+    category: ImpactCategory
+    weight: float = 1.0
+
+@dataclass
+class DecisionScore:
+    criteria: DecisionCriteria
+    score: int  # -2 (très négatif) à +2 (très positif)
+    justification: str
+
+class TechLeadDecisionFramework:
+    """Framework pour évaluer les décisions techniques"""
+
+    def __init__(self):
+        self.criteria = self._init_criteria()
+
+    def _init_criteria(self) -> List[DecisionCriteria]:
+        return [
+            # Critères techniques
+            DecisionCriteria("Dette Technique", ImpactCategory.TECHNICAL, 1.5),
+            DecisionCriteria("Maintenabilité", ImpactCategory.TECHNICAL, 1.3),
+            DecisionCriteria("Performance", ImpactCategory.TECHNICAL, 1.0),
+
+            # Critères équipe
+            DecisionCriteria("Charge Cognitive", ImpactCategory.TEAM, 1.4),
+            DecisionCriteria("Motivation", ImpactCategory.TEAM, 1.2),
+            DecisionCriteria("Développement Compétences", ImpactCategory.TEAM, 1.1),
+
+            # Critères business
+            DecisionCriteria("Time to Market", ImpactCategory.BUSINESS, 1.3),
+            DecisionCriteria("Coût", ImpactCategory.BUSINESS, 1.2),
+            DecisionCriteria("Valeur Client", ImpactCategory.BUSINESS, 1.5),
+        ]
+
+    def evaluate_decision(self, scores: List[DecisionScore]) -> Dict:
+        """Évalue une décision basée sur les scores fournis"""
+
+        total_weighted_score = 0
+        max_possible_score = 0
+        category_scores = {cat: 0 for cat in ImpactCategory}
+
+        for score in scores:
+            weighted = score.score * score.criteria.weight
+            total_weighted_score += weighted
+            max_possible_score += 2 * score.criteria.weight
+            category_scores[score.criteria.category] += weighted
+
+        normalized_score = (total_weighted_score / max_possible_score) * 100
+
+        return {
+            "total_score": total_weighted_score,
+            "normalized_score": normalized_score,
+            "recommendation": "APPROUVER" if normalized_score > 0 else "REJETER/REPORTER",
+            "category_breakdown": category_scores,
+            "details": [
+                {
+                    "criteria": s.criteria.name,
+                    "score": s.score,
+                    "justification": s.justification
+                }
+                for s in scores
+            ]
+        }
+
+# Exemple d'utilisation
+if __name__ == "__main__":
+    framework = TechLeadDecisionFramework()
+
+    # Exemple : Décision de refactorer un module critique
+    decision_scores = [
+        DecisionScore(
+            framework.criteria[0],  # Dette Technique
+            score=2,
+            justification="Réduira significativement la dette existante"
+        ),
+        DecisionScore(
+            framework.criteria[3],  # Charge Cognitive
+            score=-1,
+            justification="Court terme : apprentissage nécessaire"
+        ),
+        DecisionScore(
+            framework.criteria[6],  # Time to Market
+            score=-1,
+            justification="Retardera la feature suivante de 2 semaines"
+        ),
+    ]
+
+    result = framework.evaluate_decision(decision_scores)
+    print(f"Décision: {result['recommendation']}")
+    print(f"Score normalisé: {result['normalized_score']:.1f}%")
+#+end_src
+
+* Framework 2 : Matrice de Feedback Constructif
+
+#+begin_src mermaid :file ../presentation/diagrams/feedback-matrix.mmd :tangle ../presentation/diagrams/feedback-matrix.mmd
+graph LR
+    A[Observation] --> B[Impact]
+    B --> C[Suggestion]
+    C --> D[Support]
+
+    A1[Fait spécifique<br/>non jugement] -.-> A
+    B1[Conséquence<br/>mesurable] -.-> B
+    C1[Action<br/>concrète] -.-> C
+    D1[Ressources<br/>disponibles] -.-> D
+
+    style A fill:#4dabf7
+    style B fill:#fab005
+    style C fill:#51cf66
+    style D fill:#ff6b6b
+#+end_src
+
+#+begin_src python :tangle ../frameworks/feedback/feedback-generator.py
+"""
+Générateur de feedback structuré pour Tech Leads
+Basé sur le modèle OISC (Observation, Impact, Suggestion, Support)
+"""
+
+from dataclasses import dataclass
+from typing import Optional
+from datetime import datetime
+
+@dataclass
+class FeedbackTemplate:
+    observation: str
+    impact: str
+    suggestion: str
+    support: str
+    context: Optional[str] = None
+    timestamp: datetime = None
+
+    def __post_init__(self):
+        if self.timestamp is None:
+            self.timestamp = datetime.now()
+
+    def generate(self) -> str:
+        """Génère le feedback formaté"""
+        feedback = []
+
+        if self.context:
+            feedback.append(f"Contexte: {self.context}\n")
+
+        feedback.append(f"Observation:")
+        feedback.append(f"{self.observation}\n")
+
+        feedback.append(f"Impact:")
+        feedback.append(f"{self.impact}\n")
+
+        feedback.append(f"Suggestion:")
+        feedback.append(f"{self.suggestion}\n")
+
+        feedback.append(f"Support disponible:")
+        feedback.append(f"{self.support}")
+
+        return "\n".join(feedback)
+#+end_src
+
+* Framework 3 : Architecture Decision Records (ADR)
+
+#+begin_src mermaid :file ../presentation/diagrams/adr-process.mmd :tangle ../presentation/diagrams/adr-process.mmd
+sequenceDiagram
+    participant TL as Tech Lead
+    participant Team as Équipe
+    participant ADR as ADR Doc
+    participant Impl as Implémentation
+
+    TL->>Team: Propose architecture
+    Team->>TL: Questions & alternatives
+    TL->>ADR: Documente décision
+
+    Note over ADR: Contexte<br/>Options<br/>Décision<br/>Conséquences
+
+    ADR->>Team: Review collective
+    Team->>ADR: Commentaires
+    TL->>ADR: Finalise
+    ADR->>Impl: Guide implémentation
+
+    Impl-->>ADR: Retour d'expérience
+
+    alt Besoin de changement
+        TL->>ADR: Nouveau ADR supersede
+    end
+#+end_src
+
+* Outils Pratiques
+
+** Checklist de Protection d'Équipe
+
+#+begin_src org :tangle ../tools/checklists/team-protection.org
+,#+TITLE: Checklist: Protéger son Équipe
+
+,* Gestion des Interruptions
+- [ ] Bloquer 4h de "focus time" par jour pour l'équipe
+- [ ] Instaurer "No Meeting Wednesdays"
+- [ ] Filtrer les demandes urgentes (vraiment urgent vs important)
+- [ ] Créer un buffer: vous prenez les questions, pas l'équipe directement
+
+,* Protection Cognitive
+- [ ] Limiter le WIP (Work In Progress) à 1-2 tâches par personne
+- [ ] Refuser les "petites features rapides" qui cassent la concentration
+- [ ] Documenter les décisions pour éviter les re-explications
+- [ ] Dire NON aux réunions inutiles (puis expliquer pourquoi)
+
+,* Gestion de la Pression
+- [ ] Buffer 20% du temps pour l'imprévu
+- [ ] Négocier les deadlines avec des données (vélocité, dette technique)
+- [ ] Rendre visible le coût des raccourcis techniques
+- [ ] Célébrer les petites victoires (pas que les releases)
+
+,* Développement et Bien-être
+- [ ] 1-1 hebdomadaires de 30min minimum
+- [ ] Budget formation: 5% du temps (2h/semaine)
+- [ ] Rotation des tâches pénibles
+- [ ] Encourager les side-projects (innovation time)
+#+end_src
+
+* Ressources Additionnelles
+
+- [[https://www.thoughtworks.com/radar][ThoughtWorks Technology Radar]]
+- [[https://adr.github.io/][Architecture Decision Records]]
+- [[https://dora.dev/][DORA Metrics]]
+- [[https://martinfowler.com/articles/developer-effectiveness.html][Developer Effectiveness]]

@@ -1,0 +1,27 @@
+#+TITLE: Checklist: Protéger son Équipe
+#+AUTHOR: Jason Walsh
+#+OPTIONS: toc:2
+
+* Gestion des Interruptions
+- [ ] Bloquer 4h de "focus time" par jour pour l'équipe
+- [ ] Instaurer "No Meeting Wednesdays"
+- [ ] Filtrer les demandes urgentes (vraiment urgent vs important)
+- [ ] Créer un buffer: vous prenez les questions, pas l'équipe directement
+
+* Protection Cognitive
+- [ ] Limiter le WIP (Work In Progress) à 1-2 tâches par personne
+- [ ] Refuser les "petites features rapides" qui cassent la concentration
+- [ ] Documenter les décisions pour éviter les re-explications
+- [ ] Dire NON aux réunions inutiles (puis expliquer pourquoi)
+
+* Gestion de la Pression
+- [ ] Buffer 20% du temps pour l'imprévu
+- [ ] Négocier les deadlines avec des données (vélocité, dette technique)
+- [ ] Rendre visible le coût des raccourcis techniques
+- [ ] Célébrer les petites victoires (pas que les releases)
+
+* Développement et Bien-être
+- [ ] 1-1 hebdomadaires de 30min minimum
+- [ ] Budget formation: 5% du temps (2h/semaine)
+- [ ] Rotation des tâches pénibles
+- [ ] Encourager les side-projects (innovation time)

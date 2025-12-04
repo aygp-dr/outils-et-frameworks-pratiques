@@ -1,0 +1,103 @@
+#+TITLE: Être un (bon) Tech Lead en 2026
+#+SUBTITLE: Outils et Frameworks Pratiques
+#+AUTHOR: Jason Walsh
+#+OPTIONS: toc:nil num:nil
+
+* Introduction (5 min)
+** Le rôle impossible?
+- Architecte + Développeur + Manager + Facilitateur
+- "Tout le monde veut un bout de votre temps"
+- Le paradoxe: expertise technique vs. disponibilité
+
+** Ce que vous allez apprendre
+- 3 frameworks concrets et actionnables
+- Des exemples réels (anonymisés)
+- Des outils à utiliser dès lundi
+
+* Framework 1: Triangle de Décision (10 min)
+** Le problème
+- Trop de décisions, pas assez de temps
+- Pression business vs. qualité technique
+- Comment dire NON sans bloquer l'équipe?
+
+** La solution: Quantifier l'impact
+- 3 axes: Technique / Équipe / Business
+- Scoring pondéré
+- Exemple live: "Faut-il refactorer ce module?"
+
+** Demo du framework Python
+#+begin_src python
+from frameworks.decision.decision_framework import TechLeadDecisionFramework
+framework = TechLeadDecisionFramework()
+# ... évaluation des critères
+#+end_src
+
+* Framework 2: Feedback qui fait grandir (10 min)
+** Le problème
+- Feedback négatif = démotivation
+- Feedback positif = manque d'impact
+- Comment être honnête ET constructif?
+
+** La méthode OISC
+- Observation (pas de jugement)
+- Impact (conséquences mesurables)
+- Suggestion (action concrète)
+- Support (ressources disponibles)
+
+** 3 exemples réels
+- Code quality issue
+- Communication gap
+- Reinforcement positif
+
+* Framework 3: Décisions Architecturales (8 min)
+** Le problème
+- "Pourquoi on a fait ça déjà?"
+- Décisions perdues dans Slack
+- Nouveau dev = confusion
+
+** Architecture Decision Records
+- Template standardisé
+- Alternatives documentées
+- Conséquences assumées
+
+** Exemple: Microservices vs Monolithe
+
+* Protection d'Équipe (7 min)
+** Les ennemis invisibles
+- Interruptions constantes
+- Scope creep ("juste une petite feature")
+- Réunions qui auraient pu être des emails
+
+** Votre rôle de bouclier
+- Checklist de protection
+- Dire NON avec diplomatie
+- Rendre la dette technique visible
+
+* Métriques de Santé (5 min)
+** "On ne peut pas améliorer ce qu'on ne mesure pas"
+- Code health
+- Team health
+- Delivery health
+
+** Dashboard unique
+- Rouge / Orange / Vert
+- Conversations data-driven
+- Prévenir plutôt que guérir
+
+* Conclusion & Questions (10 min)
+** Les 3 outils à retenir
+1. Triangle de Décision -> Décisions objectives
+2. Feedback OISC -> Équipe qui grandit
+3. ADR -> Mémoire collective
+
+** Ce que vous pouvez faire lundi
+- Installer les templates
+- Première décision avec le triangle
+- Premier ADR pour la prochaine grosse décision
+
+** Questions & Discussions
+
+* Ressources
+- Repo GitHub: github.com/aygp-dr/outils-et-frameworks-pratiques
+- Contact: j@wal.sh
+- Merci!
